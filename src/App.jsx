@@ -741,13 +741,13 @@ export default function App() {
     <div className="bg-gray-100 min-h-screen">
       <header className="bg-black text-white p-4 text-center">
         <h1 className="text-2xl font-2xl">
-          Здравствуйте! <br /> Рад видеть вас на моём сайте!
+          Hello! <br /> good to see you!
         </h1>
       </header>
 
       <div className="text-center p-10 ">
-        <h2 className="text-3xl font-light">Добро пожаловать!</h2>
-        <p className="mt-3">Здесь можно добавлять пользователей.</p>
+        <h2 className="text-3xl font-light">Hello, You Are Welcome!</h2>
+        <p className="mt-3">Here you can add anything!</p>
       </div>
 
       <div className="max-w-md mx-auto p-4">
@@ -780,13 +780,13 @@ export default function App() {
                 onClick={() => Edit(id)}
                 className="bg-green-500 hover:-translate-y-2 active:translate-y-2 transition text-white px-3 py-1 rounded-3xl mr-2 mb-2 mt-2"
               >
-                Изменить
+                Edit
               </button>
               <button
                 onClick={() => Del(id)}
                 className="bg-red-500 hover:-translate-y-2 active:translate-y-2 transition text-white px-3 py-1 rounded-3xl"
               >
-                Удалить
+                Del
               </button>
             </div>
           ))}
