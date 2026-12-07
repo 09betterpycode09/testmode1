@@ -798,7 +798,6 @@
 //     </div>
 //   );
 // }
-
 import axios from "axios";
 import { useEffect, useState } from "react";
 
@@ -868,8 +867,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#071b18] text-white">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#071b18]/95 backdrop-blur-xl">
+    <div className="min-h-screen overflow-hidden bg-emerald-950 text-white">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-emerald-950/95 backdrop-blur-xl">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           <img src="./assets/logo.png" alt="Logo" className="h-10" />
 
@@ -920,7 +919,7 @@ export default function App() {
           </p>
 
           <div className="mt-10 flex flex-wrap justify-center gap-5">
-            <div className="rounded-3xl border border-white/10 bg-white/[0.07] p-6 shadow-xl">
+            <div className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-xl">
               <p className="text-4xl font-bold text-amber-300">
                 {Math.ceil(
                   (new Date(new Date().getFullYear() + 1, 0, 1) - new Date()) /
@@ -930,7 +929,7 @@ export default function App() {
               <p className="mt-2 text-sm text-white/60">Дней до Нового года</p>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white/[0.07] p-6 shadow-xl">
+            <div className="rounded-3xl border border-white/10 bg-white/10 p-6 shadow-xl">
               <p className="text-4xl font-bold text-amber-300">{count}</p>
               <p className="mt-2 text-sm text-white/60">В очереди</p>
             </div>
@@ -955,7 +954,7 @@ export default function App() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-3xl border border-white/10 bg-white/[0.07] p-6">
+            <div className="rounded-3xl border border-white/10 bg-white/10 p-6">
               <div className="mb-4 text-4xl">🕙</div>
               <h3 className="mb-2 text-xl font-bold text-amber-200">Время</h3>
               <p className="text-sm leading-6 text-white/60">
@@ -963,7 +962,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white/[0.07] p-6">
+            <div className="rounded-3xl border border-white/10 bg-white/10 p-6">
               <div className="mb-4 text-4xl">📍</div>
               <h3 className="mb-2 text-xl font-bold text-amber-200">Место</h3>
               <p className="text-sm leading-6 text-white/60">
@@ -971,7 +970,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white/[0.07] p-6">
+            <div className="rounded-3xl border border-white/10 bg-white/10 p-6">
               <div className="mb-4 text-4xl">🎁</div>
               <h3 className="mb-2 text-xl font-bold text-amber-200">С собой</h3>
               <p className="text-sm leading-6 text-white/60">
@@ -982,7 +981,7 @@ export default function App() {
         </section>
 
         <section id="join" className="mx-auto max-w-lg">
-          <div className="rounded-[2rem] border border-amber-300/20 bg-white/[0.07] p-7 shadow-2xl sm:p-10">
+          <div className="rounded-3xl border border-amber-300/20 bg-white/10 p-7 shadow-2xl sm:p-10">
             <div className="mb-8 text-center">
               <div className="text-5xl">🎁</div>
               <h2 className="mt-4 text-3xl font-bold">Запись в очередь</h2>
@@ -1045,7 +1044,7 @@ export default function App() {
           </h2>
 
           <div className="space-y-3">
-            <details className="rounded-2xl border border-white/10 bg-white/[0.07] p-5">
+            <details className="rounded-2xl border border-white/10 bg-white/10 p-5">
               <summary className="cursor-pointer font-semibold text-amber-200">
                 🎄 Нужно ли приходить заранее?
               </summary>
@@ -1054,7 +1053,7 @@ export default function App() {
               </p>
             </details>
 
-            <details className="rounded-2xl border border-white/10 bg-white/[0.07] p-5">
+            <details className="rounded-2xl border border-white/10 bg-white/10 p-5">
               <summary className="cursor-pointer font-semibold text-amber-200">
                 🎄 Можно записать нескольких детей?
               </summary>
@@ -1063,7 +1062,7 @@ export default function App() {
               </p>
             </details>
 
-            <details className="rounded-2xl border border-white/10 bg-white/[0.07] p-5">
+            <details className="rounded-2xl border border-white/10 bg-white/10 p-5">
               <summary className="cursor-pointer font-semibold text-amber-200">
                 🎄 Что если не успею прийти?
               </summary>
