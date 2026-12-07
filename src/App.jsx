@@ -634,166 +634,453 @@
 //   );
 // }
 
-import { useEffect, useState } from "react";
+// import { useEffect, useState } from "react";
+// import axios from "axios";
+
+// const url_link =
+//   "https://hello-world-2fc07-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+// const getData = async () => {
+//   try {
+//     const res = await axios.get(`${url_link}/users.json`);
+//     const data = res.data;
+//     return Object.entries(data || {});
+//   } catch (error) {
+//     console.error("Xatolik yuz berdi!!!", error);
+//     return [];
+//   }
+// };
+
+// const postData = async (user) => {
+//   try {
+//     await axios.post(`${url_link}/users.json`, user);
+//   } catch (error) {
+//     console.error("Xatolik yuz berdi!!!", error);
+//   }
+// };
+
+// const deleteData = async (id) => {
+//   try {
+//     await axios.delete(`${url_link}/users/${id}.json`);
+//   } catch (error) {
+//     console.error("Xatolik yuz berdi!!!", error);
+//   }
+// };
+
+// const updateData = async (id, user) => {
+//   try {
+//     await axios.patch(`${url_link}/users/${id}.json`, user);
+//   } catch (error) {
+//     console.error("Xatolik yuz berdi!!!", error);
+//   }
+// };
+
+// const getUserById = async (id) => {
+//   try {
+//     const res = await axios.get(`${url_link}/users/${id}.json`);
+//     return res.data;
+//   } catch (error) {
+//     console.error("Xatolik yuz berdi!!!", error);
+//     return null;
+//   }
+// };
+
+// export default function App() {
+//   const [users, setUsers] = useState([]);
+//   const [name, setName] = useState("");
+//   const [email, setEmail] = useState("");
+//   const [edit, setEdit] = useState(null);
+
+//   const LoadingUsers = async () => {
+//     const data = await getData();
+//     setUsers(data);
+//   };
+
+//   useEffect(() => {
+//     LoadingUsers();
+//   }, []);
+
+//   const Sub = async (e) => {
+//     e.preventDefault();
+
+//     if (name === "" || email === "") {
+//       alert("Заполните все поля");
+//       return;
+//     }
+
+//     const user = { name: name, email: email };
+
+//     if (edit) {
+//       await updateData(edit, user);
+//       setEdit(null);
+//     } else {
+//       await postData(user);
+//     }
+
+//     setName("");
+//     setEmail("");
+//     LoadingUsers();
+//   };
+
+//   const Del = async (id) => {
+//     await deleteData(id);
+//     LoadingUsers();
+//   };
+
+//   const Edit = async (id) => {
+//     const user = await getUserById(id);
+
+//     if (user) {
+//       setName(user.name);
+//       setEmail(user.email);
+//       setEdit(id);
+//     }
+//   };
+
+//   return (
+//     <div className="bg-gray-100 min-h-screen">
+//       <header className="bg-black text-white p-4 text-center">
+//         <h1 className="text-2xl font-2xl">
+//           Hello! <br /> good to see you!
+//         </h1>
+//       </header>
+
+//       <div className="text-center p-10 ">
+//         <h2 className="text-3xl font-light">Hello, You Are Welcome!</h2>
+//         <p className="mt-3">Here you can add anything!</p>
+//       </div>
+
+//       <div className="max-w-md mx-auto p-4">
+//         <form onSubmit={Sub} className="flex flex-col gap-3">
+//           <input
+//             type="text"
+//             placeholder="Имя"
+//             value={name}
+//             onChange={(e) => setName(e.target.value)}
+//             className="border p-2 rounded-3xl"
+//           />
+//           <input
+//             type="email"
+//             placeholder="Email"
+//             value={email}
+//             onChange={(e) => setEmail(e.target.value)}
+//             className="border p-2 rounded-3xl"
+//           />
+//           <button type="submit" className="bg-blue-500 text-white p-2 rounded-3xl hover:-translate-y-2 active:translate-y-2 transition">
+//             {edit ? "Сохранить" : "Добавить"}
+//           </button>
+//         </form>
+
+//         <div className="mt-6">
+//           {users.map(([id, user]) => (
+//             <div key={id} className="border p-3 rounded-3xl mb-3">
+//               <p className="font-bold">{user.name}</p>
+//               <p>{user.email}</p>
+//               <button
+//                 onClick={() => Edit(id)}
+//                 className="bg-green-500 hover:-translate-y-2 active:translate-y-2 transition text-white px-3 py-1 rounded-3xl mr-2 mb-2 mt-2"
+//               >
+//                 Edit
+//               </button>
+//               <button
+//                 onClick={() => Del(id)}
+//                 className="bg-red-500 hover:-translate-y-2 active:translate-y-2 transition text-white px-3 py-1 rounded-3xl"
+//               >
+//                 Del
+//               </button>
+//             </div>
+//           ))}
+//         </div>
+//       </div>
+//       <footer className="bg-gray-800 text-white text-center p-4 mt-10">
+//         <p>®2026™</p>
+//       </footer>
+//     </div>
+//   );
+// }
+
 import axios from "axios";
+import { useEffect, useState } from "react";
 
-const url_link =
-  "https://hello-world-2fc07-default-rtdb.asia-southeast1.firebasedatabase.app";
-
-const getData = async () => {
-  try {
-    const res = await axios.get(`${url_link}/users.json`);
-    const data = res.data;
-    return Object.entries(data || {});
-  } catch (error) {
-    console.error("Xatolik yuz berdi!!!", error);
-    return [];
-  }
-};
-
-const postData = async (user) => {
-  try {
-    await axios.post(`${url_link}/users.json`, user);
-  } catch (error) {
-    console.error("Xatolik yuz berdi!!!", error);
-  }
-};
-
-const deleteData = async (id) => {
-  try {
-    await axios.delete(`${url_link}/users/${id}.json`);
-  } catch (error) {
-    console.error("Xatolik yuz berdi!!!", error);
-  }
-};
-
-const updateData = async (id, user) => {
-  try {
-    await axios.patch(`${url_link}/users/${id}.json`, user);
-  } catch (error) {
-    console.error("Xatolik yuz berdi!!!", error);
-  }
-};
-
-const getUserById = async (id) => {
-  try {
-    const res = await axios.get(`${url_link}/users/${id}.json`);
-    return res.data;
-  } catch (error) {
-    console.error("Xatolik yuz berdi!!!", error);
-    return null;
-  }
-};
+const url =
+  "https://my-pro-ef35d-default-rtdb.asia-southeast1.firebasedatabase.app/queue.json";
 
 export default function App() {
-  const [users, setUsers] = useState([]);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [edit, setEdit] = useState(null);
+  const [form, setForm] = useState({
+    firstName: "",
+    lastName: "",
+    wish: "",
+  });
 
-  const LoadingUsers = async () => {
-    const data = await getData();
-    setUsers(data);
+  const [count, setCount] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+
+  const load = async () => {
+    try {
+      const res = await axios.get(url);
+      setCount(res.data ? Object.keys(res.data).length : 0);
+    } catch {
+      console.log("Ошибка загрузки!");
+    }
   };
 
   useEffect(() => {
-    LoadingUsers();
+    load();
   }, []);
 
-  const Sub = async (e) => {
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (name === "" || email === "") {
-      alert("Заполните все поля");
+    if (!form.firstName.trim() || !form.lastName.trim()) {
+      setMessage("Заполните имя и фамилию!");
       return;
     }
 
-    const user = { name: name, email: email };
+    setLoading(true);
+    setMessage("");
 
-    if (edit) {
-      await updateData(edit, user);
-      setEdit(null);
-    } else {
-      await postData(user);
+    try {
+      await axios.post(url, {
+        firstName: form.firstName.trim(),
+        lastName: form.lastName.trim(),
+        wish: form.wish.trim(),
+        createdAt: Date.now(),
+      });
+
+      await load();
+
+      setMessage(`${form.firstName}, вы записаны!`);
+      setForm({ firstName: "", lastName: "", wish: "" });
+    } catch {
+      setMessage("Ошибка записи! Попробуйте ещё раз!");
+    } finally {
+      setLoading(false);
     }
-
-    setName("");
-    setEmail("");
-    LoadingUsers();
   };
 
-  const Del = async (id) => {
-    await deleteData(id);
-    LoadingUsers();
-  };
-
-  const Edit = async (id) => {
-    const user = await getUserById(id);
-
-    if (user) {
-      setName(user.name);
-      setEmail(user.email);
-      setEdit(id);
-    }
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <div className="bg-gray-100 min-h-screen">
-      <header className="bg-black text-white p-4 text-center">
-        <h1 className="text-2xl font-2xl">
-          Hello! <br /> good to see you!
-        </h1>
+    <div className="min-h-screen overflow-hidden bg-[#071b18] text-white">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#071b18]/95 backdrop-blur-xl">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+          <img src="./assets/logo.png" alt="Logo" className="h-10" />
+
+          <div className="flex gap-2 text-sm sm:gap-5">
+            <button
+              onClick={() => scrollTo("home")}
+              className="hover:text-amber-300"
+            >
+              Главная
+            </button>
+            <button
+              onClick={() => scrollTo("info")}
+              className="hover:text-amber-300"
+            >
+              Информация
+            </button>
+            <button
+              onClick={() => scrollTo("join")}
+              className="hover:text-amber-300"
+            >
+              Запись
+            </button>
+            <button
+              onClick={() => scrollTo("faq")}
+              className="hover:text-amber-300"
+            >
+              FAQ
+            </button>
+          </div>
+        </nav>
       </header>
 
-      <div className="text-center p-10 ">
-        <h2 className="text-3xl font-light">Hello, You Are Welcome!</h2>
-        <p className="mt-3">Here you can add anything!</p>
-      </div>
+      <main className="mx-auto max-w-6xl space-y-28 px-5 py-20">
+        <section id="home" className="flex flex-col items-center text-center">
+          <div className="mb-6 text-8xl">🎅</div>
 
-      <div className="max-w-md mx-auto p-4">
-        <form onSubmit={Sub} className="flex flex-col gap-3">
-          <input
-            type="text"
-            placeholder="Имя"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className="border p-2 rounded-3xl"
-          />
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="border p-2 rounded-3xl"
-          />
-          <button type="submit" className="bg-blue-500 text-white p-2 rounded-3xl hover:-translate-y-2 active:translate-y-2 transition">
-            {edit ? "Сохранить" : "Добавить"}
-          </button>
-        </form>
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.4em] text-amber-300">
+            Christmas Magic
+          </p>
 
-        <div className="mt-6">
-          {users.map(([id, user]) => (
-            <div key={id} className="border p-3 rounded-3xl mb-3">
-              <p className="font-bold">{user.name}</p>
-              <p>{user.email}</p>
-              <button
-                onClick={() => Edit(id)}
-                className="bg-green-500 hover:-translate-y-2 active:translate-y-2 transition text-white px-3 py-1 rounded-3xl mr-2 mb-2 mt-2"
-              >
-                Edit
-              </button>
-              <button
-                onClick={() => Del(id)}
-                className="bg-red-500 hover:-translate-y-2 active:translate-y-2 transition text-white px-3 py-1 rounded-3xl"
-              >
-                Del
-              </button>
+          <h1 className="max-w-3xl bg-gradient-to-r from-red-300 via-amber-200 to-yellow-500 bg-clip-text text-5xl font-black leading-tight text-transparent sm:text-7xl">
+            Очередь к Санта Клаусу
+          </h1>
+
+          <p className="mt-6 max-w-xl text-lg text-white/60">
+            Загадайте желание, получите свой номер и станьте частью новогоднего
+            чуда!
+          </p>
+
+          <div className="mt-10 flex flex-wrap justify-center gap-5">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.07] p-6 shadow-xl">
+              <p className="text-4xl font-bold text-amber-300">
+                {Math.ceil(
+                  (new Date(new Date().getFullYear() + 1, 0, 1) - new Date()) /
+                    86400000
+                )}
+              </p>
+              <p className="mt-2 text-sm text-white/60">Дней до Нового года</p>
             </div>
-          ))}
-        </div>
-      </div>
-      <footer className="bg-gray-800 text-white text-center p-4 mt-10">
-        <p>®2026™</p>
+
+            <div className="rounded-3xl border border-white/10 bg-white/[0.07] p-6 shadow-xl">
+              <p className="text-4xl font-bold text-amber-300">{count}</p>
+              <p className="mt-2 text-sm text-white/60">В очереди</p>
+            </div>
+          </div>
+
+          <button
+            onClick={() => scrollTo("join")}
+            className="mt-10 rounded-full bg-red-600 px-9 py-4 font-bold shadow-xl shadow-red-950/40 transition hover:scale-105 hover:bg-red-500"
+          >
+            Записаться сейчас ✨
+          </button>
+        </section>
+
+        <section id="info">
+          <div className="mb-10 text-center">
+            <p className="text-sm font-semibold uppercase tracking-widest text-amber-300">
+              Everything you need
+            </p>
+            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
+              Всё о встрече 🎄
+            </h2>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.07] p-6">
+              <div className="mb-4 text-4xl">🕙</div>
+              <h3 className="mb-2 text-xl font-bold text-amber-200">Время</h3>
+              <p className="text-sm leading-6 text-white/60">
+                Каждый день с 10:00 до 18:00.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-white/10 bg-white/[0.07] p-6">
+              <div className="mb-4 text-4xl">📍</div>
+              <h3 className="mb-2 text-xl font-bold text-amber-200">Место</h3>
+              <p className="text-sm leading-6 text-white/60">
+                В тёплом зале у главной ёлки.
+              </p>
+            </div>
+
+            <div className="rounded-3xl border border-white/10 bg-white/[0.07] p-6">
+              <div className="mb-4 text-4xl">🎁</div>
+              <h3 className="mb-2 text-xl font-bold text-amber-200">С собой</h3>
+              <p className="text-sm leading-6 text-white/60">
+                Возьмите хорошее настроение и свою новогоднюю мечту!
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="join" className="mx-auto max-w-lg">
+          <div className="rounded-[2rem] border border-amber-300/20 bg-white/[0.07] p-7 shadow-2xl sm:p-10">
+            <div className="mb-8 text-center">
+              <div className="text-5xl">🎁</div>
+              <h2 className="mt-4 text-3xl font-bold">Запись в очередь</h2>
+              <p className="mt-2 text-sm text-white/50">
+                Начните своё новогоднее приключение
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <input
+                name="firstName"
+                value={form.firstName}
+                onChange={handleChange}
+                placeholder="Ваше имя"
+                maxLength={30}
+                required
+                className="w-full rounded-xl border border-white/10 bg-white/10 p-4 text-white outline-none placeholder:text-white/50 focus:border-amber-400"
+              />
+
+              <input
+                name="lastName"
+                value={form.lastName}
+                onChange={handleChange}
+                placeholder="Ваша фамилия"
+                maxLength={30}
+                required
+                className="w-full rounded-xl border border-white/10 bg-white/10 p-4 text-white outline-none placeholder:text-white/50 focus:border-amber-400"
+              />
+
+              <textarea
+                name="wish"
+                value={form.wish}
+                onChange={handleChange}
+                placeholder="Ваша новогодняя мечта..."
+                maxLength={120}
+                rows={3}
+                className="w-full resize-none rounded-xl border border-white/10 bg-white/10 p-4 text-white outline-none placeholder:text-white/50 focus:border-amber-400"
+              />
+
+              <button
+                disabled={loading}
+                type="submit"
+                className="w-full rounded-xl bg-red-600 py-4 font-bold shadow-lg shadow-red-950/30 transition hover:bg-red-500 disabled:opacity-50"
+              >
+                {loading ? "Отправка..." : "Зарегистрироваться 🎅"}
+              </button>
+            </form>
+
+            {message && (
+              <p className="mt-5 rounded-xl border border-amber-300/20 bg-amber-300/10 p-4 text-center text-sm text-amber-200">
+                {message}
+              </p>
+            )}
+          </div>
+        </section>
+
+        <section id="faq" className="mx-auto max-w-2xl">
+          <h2 className="mb-8 text-center text-3xl font-bold">
+            Частые вопросы
+          </h2>
+
+          <div className="space-y-3">
+            <details className="rounded-2xl border border-white/10 bg-white/[0.07] p-5">
+              <summary className="cursor-pointer font-semibold text-amber-200">
+                🎄 Нужно ли приходить заранее?
+              </summary>
+              <p className="mt-4 text-sm text-white/60">
+                Да, лучше прийти немного раньше.
+              </p>
+            </details>
+
+            <details className="rounded-2xl border border-white/10 bg-white/[0.07] p-5">
+              <summary className="cursor-pointer font-semibold text-amber-200">
+                🎄 Можно записать нескольких детей?
+              </summary>
+              <p className="mt-4 text-sm text-white/60">
+                Да, заполните форму отдельно для каждого.
+              </p>
+            </details>
+
+            <details className="rounded-2xl border border-white/10 bg-white/[0.07] p-5">
+              <summary className="cursor-pointer font-semibold text-amber-200">
+                🎄 Что если не успею прийти?
+              </summary>
+              <p className="mt-4 text-sm text-white/60">
+                Можно записаться повторно.
+              </p>
+            </details>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-white/10 bg-black/20 py-10 text-center">
+        <div className="mb-3 text-3xl">🎄 ✨ 🎁</div>
+        <p className="font-semibold text-amber-200">С Новым годом!</p>
+        <p className="mt-2 text-sm text-white/40">
+          Пусть ваши мечты сбудутся ❤️
+        </p>
       </footer>
     </div>
   );
