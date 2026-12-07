@@ -870,7 +870,7 @@ export default function App() {
     <div className="min-h-screen overflow-hidden bg-emerald-950 text-white">
       <header className="sticky top-0 z-50 border-b border-white/10 bg-emerald-950/95 backdrop-blur-xl">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <img src="./assets/logo.png" alt="Logo" className="h-10" />
+          <h1 className="text-3xl h-10"></h1>
 
           <div className="flex gap-2 text-sm sm:gap-5">
             <button
@@ -903,7 +903,7 @@ export default function App() {
 
       <main className="mx-auto max-w-6xl space-y-28 px-5 py-20">
         <section id="home" className="flex flex-col items-center text-center">
-          <div className="mb-6 text-8xl">🎅</div>
+          <div className="mb-6 text-8xl"></div>
 
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.4em] text-amber-300">
             Christmas Magic
@@ -983,7 +983,7 @@ export default function App() {
         <section id="join" className="mx-auto max-w-lg">
           <div className="rounded-3xl border border-amber-300/20 bg-white/10 p-7 shadow-2xl sm:p-10">
             <div className="mb-8 text-center">
-              <div className="text-5xl">🎁</div>
+              <div className="text-5xl"></div>
               <h2 className="mt-4 text-3xl font-bold">Запись в очередь</h2>
               <p className="mt-2 text-sm text-white/50">
                 Начните своё новогоднее приключение
@@ -1026,7 +1026,7 @@ export default function App() {
                 type="submit"
                 className="w-full rounded-xl bg-red-600 py-4 font-bold shadow-lg shadow-red-950/30 transition hover:bg-red-500 disabled:opacity-50"
               >
-                {loading ? "Отправка..." : "Зарегистрироваться 🎅"}
+                {loading ? "Отправка..." : "Зарегистрироваться "}
               </button>
             </form>
 
@@ -1078,7 +1078,7 @@ export default function App() {
         <div className="mb-3 text-3xl">🎄 ✨ 🎁</div>
         <p className="font-semibold text-amber-200">С Новым годом!</p>
         <p className="mt-2 text-sm text-white/40">
-          Пусть ваши мечты сбудутся ❤️
+          Пусть ваши мечты сбудутся 
         </p>
       </footer>
     </div>
